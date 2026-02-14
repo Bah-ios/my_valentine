@@ -1,0 +1,255 @@
+/* Perfect Mobile Viewport */
+:root {
+  --primary-pink: #ff4d6d;
+  --medical-blue: #00b4d8;
+  --soft-bg: #fff0f3;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--soft-bg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.app-viewport {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #ffafbd 0%, #ffc3a0 100%);
+  position: relative;
+}
+
+/* Moving Hearts */
+.floating-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart-particle {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp 5s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-110dvh) rotate(360deg); opacity: 0; }
+}
+
+/* Main Card Shape */
+.main-card {
+  width: 88%;
+  max-width: 350px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 35px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  text-align: center;
+  border: 1px solid white;
+}
+
+.medical-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #2ecc71;
+  border-radius: 50%;
+  animation: pulseColor 1s infinite;
+}
+
+@keyframes pulseColor {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.image-wrapper {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+.main-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.main-title {
+  font-size: 1.5rem;
+  color: #c9184a;
+  margin: 10px 0;
+  line-height: 1.2;
+}
+
+/* .doctor-notes {
+  text-align: left;
+  background: #f8fbfd;
+  padding: 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #444;
+  margin-bottom: 25px;
+  border-left: 5px solid var(--medical-blue);
+} */
+.doctor-notes {
+  text-align: left;
+  background: #fdf8f8;
+  padding: 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #444;
+  margin-bottom: 25px;
+  border-left: 5px solid var(--medical-blue);
+
+  font-family: 'Patrik ', cursive;
+  
+}
+
+.note-row {
+  margin: 6px 0;
+}
+
+/* Perfected Buttons */
+.interaction-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 120px;
+}
+
+.btn {
+  width: 100%;
+  padding: 18px;
+  border-radius: 50px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  touch-action: manipulation;
+}
+
+.btn-yes {
+  background: var(--primary-pink);
+  color: white;
+  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+}
+
+.btn-no {
+  background: #eee;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.pulse-animation {
+  animation: btnPulse 2s infinite;
+}
+
+@keyframes btnPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.4); }
+  70% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+}
+
+/* Rx Card Styling */
+.rx-card {
+  width: 90%;
+  max-width: 350px;
+  z-index: 10;
+}
+
+.rx-paper {
+  background: white;
+  padding: 30px;
+  border-radius: 5px 5px 40px 5px; /* Looks like a notebook tear-off */
+  box-shadow: 10px 10px 0px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+.rx-top {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.rx-large-symbol {
+  font-size: 50px;
+  font-family: serif;
+  color: var(--primary-pink);
+}
+
+.rx-info {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.rx-line {
+  height: 2px;
+  background: #eee;
+  margin-bottom: 20px;
+}
+
+.rx-content h2 {
+  color: var(--primary-pink);
+  font-size: 1.4rem;
+}
+
+.rx-footer {
+  margin-top: 30px;
+  border-top: 1px dashed #ccc;
+  padding-top: 15px;
+  font-family: 'Dancing Script', cursive, serif;
+}
+
+.final-message {
+  color: white;
+  text-align: center;
+  margin-top: 20px;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Entrance Animations */
+.animate-pop {
+  animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
